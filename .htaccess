@@ -1,0 +1,9 @@
+# Activar el motor de reescritura
+RewriteEngine On
+
+# Si la petición NO es para la propia carpeta 'activos_cvn'
+RewriteCond %{REQUEST_URI} !^/activos_cvn/
+# Y la petición no es para un archivo que ya existe en la raíz
+RewriteCond %{REQUEST_FILENAME} !-f
+# Entonces, reenvía la petición al index.php dentro de la app
+RewriteRule ^(.*)$ /activos_cvn/public/$1 [L]

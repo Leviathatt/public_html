@@ -1,0 +1,12 @@
+# Activar el motor de reescritura
+RewriteEngine On
+RewriteBase /
+
+# No reescribir peticiones a archivos o directorios que existen
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# ESTA ES LA REGLA IMPORTANTE
+# Si la URL no contiene "index.php", se reescribe de forma amigable.
+# Por ejemplo, /activos se convierte en index.php?page=activos
+RewriteRule ^([^/]+)/?$ index.php?page=$1 [L,QSA]

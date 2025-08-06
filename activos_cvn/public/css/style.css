@@ -1,0 +1,77 @@
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --bg-color: #f4f7f9;
+    --card-bg: #ffffff;
+    --text-color: #212529;
+    --border-color: #e9ecef;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.dashboard-container { display: flex; min-height: 100vh; }
+.desktop-sidebar { width: 250px; background-color: #1a253c; color: #e0e0e0; position: fixed; height: 100%; z-index: 1000; display: flex; flex-direction: column; transition: width 0.3s; }
+.sidebar-header { height: 70px; display: flex; align-items: center; justify-content: center; padding: 0.5rem; border-bottom: 1px solid #2a3b5a; }
+.sidebar-logo { max-height: 50px; width: auto; }
+.sidebar-nav { flex-grow: 1; padding-top: 1rem; overflow-y: auto; }
+.sidebar-nav a { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.5rem; color: #adb5bd; text-decoration: none; font-weight: 600; transition: all 0.2s; border-left: 4px solid transparent; }
+.sidebar-nav a:hover { background-color: #2a3b5a; color: white; }
+.sidebar-nav a.active { background-color: rgba(13, 110, 253, 0.1); color: var(--primary-color); border-left-color: var(--primary-color); font-weight: 700; }
+.sidebar-nav a.active .fas { color: var(--primary-color); }
+.main-content { flex-grow: 1; margin-left: 250px; padding: 2rem; transition: margin-left 0.3s; }
+
+.main-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); margin-bottom: 2rem; }
+.main-header h1 { margin: 0; font-size: 1.8rem; line-height: 1.2; }
+.main-header p { margin: 0; color: var(--secondary-color); }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; font-size: 0.9rem; font-weight: 600; text-align: center; text-decoration: none; border: 1px solid transparent; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+.btn-primary { background-color: var(--primary-color); color: white; }
+.btn-primary:hover { opacity: 0.9; }
+
+.widget { background-color: var(--card-bg); padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); margin-bottom: 2rem; }
+.widget-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.stat-card { background-color: #f8f9fa; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border-color); text-align: center; }
+.stat-card h5 { font-size: 0.9rem; color: var(--secondary-color); text-transform: uppercase; margin: 0 0 0.5rem 0; }
+.stat-card h2 { font-size: 2.2rem; margin: 0; color: var(--text-color); font-weight: 700; }
+
+.table-container { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; vertical-align: middle; }
+thead th { background-color: #f8f9fa; font-weight: 600; text-transform: uppercase; color: var(--secondary-color); }
+
+.mobile-bottom-nav { display: none; }
+
+@media (max-width: 992px) {
+    .desktop-sidebar { width: 70px; }
+    .desktop-sidebar .sidebar-logo, .desktop-sidebar .sidebar-nav span { display: none; }
+    .desktop-sidebar .sidebar-nav a { justify-content: center; }
+    .main-content { margin-left: 70px; }
+    .widget-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .desktop-sidebar { display: none; }
+    .main-content { margin-left: 0; padding: 1rem; padding-bottom: 80px; }
+    .main-header { flex-direction: column; align-items: flex-start; }
+    .widget-grid { grid-template-columns: repeat(2, 1fr); }
+    .mobile-bottom-nav {
+        display: flex; justify-content: space-around;
+        position: fixed; bottom: 0; left: 0; right: 0;
+        height: 65px; background-color: #ffffff;
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 1000;
+        border-top: 1px solid var(--border-color);
+    }
+    .mobile-bottom-nav a {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 4px; flex-grow: 1; color: var(--secondary-color); text-decoration: none;
+        font-size: 0.7rem; font-weight: 600; padding: 5px 0;
+    }
+    .mobile-bottom-nav a.active { color: var(--primary-color); }
+    .mobile-bottom-nav a .fas { font-size: 1.2rem; }
+}
